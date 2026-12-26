@@ -960,15 +960,11 @@ def paper_entry(paper: dict, metrics: dict, me: str) -> str:
 def publications_block(profile: dict, metrics: dict) -> str:
     me = profile["research"]["authorPattern"]
     papers = metrics.get("papers", [])
-    ranked = sorted(papers, key=lambda paper: (-cited(metrics, paper), -paper["year"], paper["title"]))
     newest = sorted(papers, key=lambda paper: (-paper["year"], -cited(metrics, paper), paper["title"]))
     lines = [
-        "**Most cited** · updated daily from Google Scholar",
-        "",
-        *[paper_entry(paper, metrics, me) for paper in ranked[:5]],
-        "",
         "<details>",
-        f"<summary><b>All {len(papers)} papers</b>, newest first</summary>",
+        f"<summary><b>All {len(papers)} papers with their DOIs</b>, newest first. "
+        "Citations from Google Scholar, updated daily.</summary>",
         "",
         *[paper_entry(paper, metrics, me) for paper in newest],
         "",

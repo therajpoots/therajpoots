@@ -7,6 +7,7 @@
   <a href="https://scholar.google.com/citations?user=5fxhlsQAAAAJ&hl=en"><img src="assets/links/scholar.svg" height="36" alt="Google Scholar"></a>
   <a href="https://www.linkedin.com/in/rana-talha-khalid-a0759923b"><img src="assets/links/linkedin.svg" height="36" alt="LinkedIn"></a>
   <a href="https://www.researchgate.net/profile/Rana-Khalid-11"><img src="assets/links/researchgate.svg" height="36" alt="ResearchGate"></a>
+  <a href="https://orcid.org/0009-0000-0481-3525"><img src="assets/links/orcid.svg" height="36" alt="ORCID"></a>
   <a href="https://talha-biomedical.netlify.app/Rana-Talha-Khalid-CV.pdf"><img src="assets/links/cv.svg" height="36" alt="CV"></a>
 </p>
 
@@ -58,21 +59,8 @@ I like to own the whole chain: the analogue front end, the circuit board, the fi
 <a href="https://scholar.google.com/citations?user=5fxhlsQAAAAJ&hl=en"><img src="assets/research.svg" width="100%" alt="Research numbers from Google Scholar and the most cited papers."></a>
 
 <!-- PUBLICATIONS:START -->
-**Most cited** · updated daily from Google Scholar
-
-1. **Advances in polyvinylidene fluoride (PVDF) for self-powered wearable physiological monitoring and energy harvesting applications**  
-   Khan B, **Khalid RT**, Masrur MH, et al. · *Nano Energy* (2025) · [doi:10.1016/j.nanoen.2025.111296](https://doi.org/10.1016/j.nanoen.2025.111296) · 48 citations
-1. **Next-generation wearable ECG systems: soft materials, AI integration, and personalized healthcare applications**  
-   Khan B, **Khalid RT**, Masrur MH, et al. · *Chemical Engineering Journal* (2025) · [doi:10.1016/j.cej.2025.170117](https://doi.org/10.1016/j.cej.2025.170117) · 39 citations
-1. **Hybrid sensor integration in wearable devices for improved cardiovascular health monitoring**  
-   Khan B, Khan W, Masrur MH, **Khalid RT**, et al. · *Journal of Science: Advanced Materials and Devices* (2025) · [doi:10.1016/j.jsamd.2025.100889](https://doi.org/10.1016/j.jsamd.2025.100889) · 37 citations
-1. **Reshaping the healthcare world by AI-integrated wearable sensors following COVID-19**  
-   Khan B, **Khalid RT**, Wara KU, et al. · *Chemical Engineering Journal* (2025) · [doi:10.1016/j.cej.2025.159478](https://doi.org/10.1016/j.cej.2025.159478) · 29 citations
-1. **Electrospun nanofibers for wearable cardiovascular health monitoring**  
-   Khan B, **Khalid RT**, Amara U, et al. · *Journal of Science: Advanced Materials and Devices* (2025) · [doi:10.1016/j.jsamd.2025.101030](https://doi.org/10.1016/j.jsamd.2025.101030) · 23 citations
-
 <details>
-<summary><b>All 12 papers</b>, newest first</summary>
+<summary><b>All 12 papers with their DOIs</b>, newest first. Citations from Google Scholar, updated daily.</summary>
 
 1. **Emerging trends in conductive PVA hydrogels for wearable personalised health monitoring**  
    Khan B, **Khalid T**, Hilal ME, et al. · *Progress in Materials Science* (2027) · [doi:10.1016/j.pmatsci.2026.101769](https://doi.org/10.1016/j.pmatsci.2026.101769) · 15 citations

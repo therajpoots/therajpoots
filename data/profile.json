@@ -28,6 +28,12 @@
       "accent": "pulse"
     },
     {
+      "id": "orcid",
+      "label": "ORCID",
+      "href": "https://orcid.org/0009-0000-0481-3525",
+      "accent": "credits"
+    },
+    {
       "id": "cv",
       "label": "CV",
       "href": "https://talha-biomedical.netlify.app/Rana-Talha-Khalid-CV.pdf",
