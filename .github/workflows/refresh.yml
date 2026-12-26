@@ -1,0 +1,50 @@
+name: Refresh profile
+
+# Once a day, after the portfolio has read Google Scholar (02:17 and 14:17 UTC).
+on:
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/profile.json
+      - scripts/**
+      - .github/workflows/refresh.yml
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: refresh
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - run: pip install fonttools==4.63.0
+
+      - name: Draw the cards and list the papers
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/build_profile.py
+
+      - name: Commit what changed
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Refresh the numbers"
+          git push -q
+
+      # GitHub stops schedules after 60 quiet days; switching it on again starts the count anew.
+      - name: Stay awake
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable refresh.yml --repo "$GITHUB_REPOSITORY" || true
