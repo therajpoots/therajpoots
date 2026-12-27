@@ -63,7 +63,7 @@ I like to own the whole chain: the analogue front end, the circuit board, the fi
 <summary><b>All 12 papers with their DOIs</b>, newest first. Citations from Google Scholar, updated daily.</summary>
 
 1. **Emerging trends in conductive PVA hydrogels for wearable personalised health monitoring**  
-   Khan B, **Khalid T**, Hilal ME, et al. · *Progress in Materials Science* (2027) · [doi:10.1016/j.pmatsci.2026.101769](https://doi.org/10.1016/j.pmatsci.2026.101769) · 15 citations
+   Khan B, **Khalid T**, Hilal ME, et al. · *Progress in Materials Science* (2027) · [doi:10.1016/j.pmatsci.2026.101769](https://doi.org/10.1016/j.pmatsci.2026.101769) · 16 citations
 1. **MXene-based piezoelectric and triboelectric energy harvesters for personalized monitoring and therapeutics**  
    Khan B, **Khalid RT**, Khan B, et al. · *Small* (2026) · [doi:10.1002/smll.74020](https://doi.org/10.1002/smll.74020) · 6 citations
 1. **Chemistry-driven engineering of PEDOT:PSS hydrogels for next-generation bioelectronic interfaces**  
@@ -79,7 +79,7 @@ I like to own the whole chain: the analogue front end, the circuit board, the fi
 1. **Next-generation wearable ECG systems: soft materials, AI integration, and personalized healthcare applications**  
    Khan B, **Khalid RT**, Masrur MH, et al. · *Chemical Engineering Journal* (2025) · [doi:10.1016/j.cej.2025.170117](https://doi.org/10.1016/j.cej.2025.170117) · 39 citations
 1. **Hybrid sensor integration in wearable devices for improved cardiovascular health monitoring**  
-   Khan B, Khan W, Masrur MH, **Khalid RT**, et al. · *Journal of Science: Advanced Materials and Devices* (2025) · [doi:10.1016/j.jsamd.2025.100889](https://doi.org/10.1016/j.jsamd.2025.100889) · 37 citations
+   Khan B, Khan W, Masrur MH, **Khalid RT**, et al. · *Journal of Science: Advanced Materials and Devices* (2025) · [doi:10.1016/j.jsamd.2025.100889](https://doi.org/10.1016/j.jsamd.2025.100889) · 38 citations
 1. **Reshaping the healthcare world by AI-integrated wearable sensors following COVID-19**  
    Khan B, **Khalid RT**, Wara KU, et al. · *Chemical Engineering Journal* (2025) · [doi:10.1016/j.cej.2025.159478](https://doi.org/10.1016/j.cej.2025.159478) · 29 citations
 1. **Electrospun nanofibers for wearable cardiovascular health monitoring**  
