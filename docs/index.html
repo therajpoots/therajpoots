@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rana Talha Khalid · biomedical engineer</title>
+  <meta name="description" content="A bedside patient monitor in three.js: the ECG, pulse wave and breathing of Rana Talha Khalid, biomedical engineer in Lahore.">
+  <meta name="theme-color" content="#060304">
+  <style>
+    html, body { margin: 0; height: 100%; background: #060304; overflow: hidden; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    body.recording canvas { width: auto; height: auto; }
+    .credits {
+      position: fixed; left: 0; right: 0; bottom: 18px; text-align: center;
+      font: 500 13px/1.4 'Segoe UI', system-ui, sans-serif; letter-spacing: 0.04em;
+      color: rgb(248 233 224 / 0.55);
+    }
+    .credits a { color: rgb(248 233 224 / 0.85); text-decoration: none; margin: 0 10px; }
+    .credits a:hover { color: #fff; }
+    body.recording .credits { display: none; }
+  </style>
+  <script>
+    // Errors go to the recorder when it is listening (scripts/record_monitor.py); in a browser this does nothing visible.
+    if (location.search.includes('record')) {
+      const send = (message) => fetch('/log', { method: 'POST', body: String(message) }).catch(() => {});
+      addEventListener('error', (event) => send(event.error?.stack || event.message || 'error loading ' + (event.target?.src || '')), true);
+      addEventListener('unhandledrejection', (event) => send(event.reason?.stack || event.reason));
+    }
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <nav class="credits">
+    <a href="https://github.com/therajpoots">GitHub</a>
+    <a href="https://talha-biomedical.netlify.app/">Portfolio</a>
+    <a href="https://scholar.google.com/citations?user=5fxhlsQAAAAJ&amp;hl=en">Google Scholar</a>
+  </nav>
+  <script type="module" src="./monitor.js"></script>
+</body>
+</html>

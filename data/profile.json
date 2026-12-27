@@ -1,7 +1,5 @@
 {
   "name": "Rana Talha Khalid",
-  "tagline": "Biomedical engineer · wearable biosensors · biosignal AI · medical devices",
-  "place": "Lahore, Pakistan",
   "links": [
     {
       "id": "portfolio",
@@ -38,87 +36,6 @@
       "label": "CV",
       "href": "https://talha-biomedical.netlify.app/Rana-Talha-Khalid-CV.pdf",
       "accent": "biosim"
-    }
-  ],
-  "research": {
-    "headline": "What sits between skin and signal.",
-    "line": "Soft bioelectronics, wearable sensors and the AI that reads them, for the heart and the brain.",
-    "colleagues": "Written with colleagues at City University of Hong Kong · ETH Zürich · Khalifa University · Mälardalen University",
-    "authorPattern": "Khalid (RT|R\\.T\\.|T)"
-  },
-  "projects": [
-    {
-      "id": "biosim",
-      "repo": "Biosim",
-      "title": "Biosim",
-      "kind": "Python library · on PyPI",
-      "accent": "biosim",
-      "glyph": "signals",
-      "text": "Makes realistic ECG, EEG, EMG, PPG, EDA and breathing signals, then ruins them the way real life does: drift, motion, mains hum and lost packets.",
-      "language": "Python",
-      "chip": "pip install biosignal-simulator",
-      "href": "https://github.com/therajpoots/Biosim"
-    },
-    {
-      "id": "pulse",
-      "repo": "pulse-system-monitor",
-      "title": "Pulse",
-      "kind": "System monitor · Windows & Linux",
-      "accent": "pulse",
-      "glyph": "bars",
-      "text": "One small file in place of five tools: the real GPU load even while a model trains, FPS and 1% lows, temperatures, battery care and a map of where your data goes.",
-      "language": "Rust",
-      "chip": "v{pulse} · MIT · no telemetry",
-      "href": "https://github.com/therajpoots/pulse-system-monitor"
-    },
-    {
-      "id": "upec",
-      "repo": "UPEC-A-Multi-Modal-AI-Powered-Device-for-Portable-ECG-PCG-and-PPG-Cardiac-Diagnostics",
-      "title": "UPEC",
-      "kind": "Wearable cardiac device",
-      "accent": "heart",
-      "glyph": "heart-sounds",
-      "text": "Sits on the chest and records ECG, heart sounds and pulse at the same moment. A hybrid CNN-Transformer flags arrhythmia and heart disease in real time.",
-      "language": "Python",
-      "chip": "AUC above 97%",
-      "href": "https://github.com/therajpoots/UPEC-A-Multi-Modal-AI-Powered-Device-for-Portable-ECG-PCG-and-PPG-Cardiac-Diagnostics"
-    },
-    {
-      "id": "stroke-rehab",
-      "repo": "EEG-Driven-Motor-Imagery-Classification-for-Gamified-Stroke-Rehabilitation",
-      "title": "Think it, move it",
-      "kind": "EEG · stroke rehabilitation",
-      "accent": "brain",
-      "glyph": "eeg",
-      "text": "Imagine closing your hand and the hand on screen closes. A CNN-Transformer reads a single EEG channel and rewards the effort of people relearning a hand after a stroke.",
-      "language": "Python",
-      "chip": "88.3% test accuracy",
-      "href": "https://github.com/therajpoots/EEG-Driven-Motor-Imagery-Classification-for-Gamified-Stroke-Rehabilitation"
-    },
-    {
-      "id": "medargue",
-      "title": "MedArgue",
-      "kind": "Multi-agent clinical AI",
-      "accent": "papers",
-      "glyph": "debate",
-      "text": "A panel of AI agents is given a patient case and told to disagree. The clinician gets a ranked differential, every citation checked against its DOI, and no raw patient data leaves the machine.",
-      "language": "Python",
-      "chip": "MCP · FastAPI · Kotlin",
-      "private": true,
-      "note": "On my portfolio",
-      "href": "https://talha-biomedical.netlify.app/"
-    },
-    {
-      "id": "glioma-mri",
-      "repo": "brain-cancer-detection",
-      "title": "Glioma MRI",
-      "kind": "Medical imaging · explainable AI",
-      "accent": "workshop",
-      "glyph": "scan",
-      "text": "An Attention U-Net outlines lower-grade gliomas and a self-attention CNN classifies the tumour cut-outs. Grad-CAM and a statistical audit check it looks at the tumour, not the skull.",
-      "language": "Python",
-      "chip": "PyTorch · Flask",
-      "href": "https://github.com/therajpoots/brain-cancer-detection"
     }
   ],
   "toolbox": [
