@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project cards · Rana Talha Khalid</title>
+  <style>
+    html, body { margin: 0; background: #060304; }
+    canvas { display: block; margin: 0 auto; }
+  </style>
+  <script>
+    if (location.search.includes('record')) {
+      const send = (message) => fetch('/log', { method: 'POST', body: String(message) }).catch(() => {});
+      addEventListener('error', (event) => send(event.error?.stack || event.message || 'error loading ' + (event.target?.src || '')), true);
+      addEventListener('unhandledrejection', (event) => send(event.reason?.stack || event.reason));
+    }
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/build/three.module.min.js",
+        "three/addons/": "./vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <script type="module" src="./cards.js"></script>
+</body>
+</html>

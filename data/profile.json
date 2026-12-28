@@ -20,12 +20,6 @@
       "accent": "brain"
     },
     {
-      "id": "researchgate",
-      "label": "ResearchGate",
-      "href": "https://www.researchgate.net/profile/Rana-Khalid-11",
-      "accent": "pulse"
-    },
-    {
       "id": "orcid",
       "label": "ORCID",
       "href": "https://orcid.org/0009-0000-0481-3525",
@@ -186,6 +180,89 @@
           "qt"
         ]
       ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "biosim",
+      "title": "Biosim",
+      "kind": "Python library · on PyPI",
+      "accent": "#ffb0a4",
+      "text": "Realistic ECG, EEG, EMG, PPG, EDA and breathing signals, ruined the way real life does: drift, motion, mains hum and lost packets.",
+      "chip": "pip install biosignal-simulator",
+      "repo": "Biosim",
+      "href": "https://github.com/therajpoots/Biosim"
+    },
+    {
+      "id": "pulse",
+      "title": "Pulse",
+      "kind": "System monitor · Rust",
+      "accent": "#9fdf2f",
+      "text": "One small file in place of five tools: the real GPU load while a model trains, FPS, temperatures and a map of where your data goes.",
+      "chip": "Windows & Linux · MIT",
+      "repo": "pulse-system-monitor",
+      "href": "https://github.com/therajpoots/pulse-system-monitor"
+    },
+    {
+      "id": "upec",
+      "title": "UPEC",
+      "kind": "Wearable cardiac device",
+      "accent": "#ff5964",
+      "text": "Records ECG, heart sounds and pulse at the same moment; a hybrid CNN-Transformer flags arrhythmia and heart disease in real time.",
+      "chip": "AUC above 97%",
+      "repo": "UPEC-A-Multi-Modal-AI-Powered-Device-for-Portable-ECG-PCG-and-PPG-Cardiac-Diagnostics",
+      "href": "https://github.com/therajpoots/UPEC-A-Multi-Modal-AI-Powered-Device-for-Portable-ECG-PCG-and-PPG-Cardiac-Diagnostics"
+    },
+    {
+      "id": "stroke-rehab",
+      "title": "Think it, move it",
+      "kind": "EEG · stroke rehabilitation",
+      "accent": "#a8c0ff",
+      "text": "Imagine closing your hand and the hand on screen closes. A CNN-Transformer reads one EEG channel and rewards the effort.",
+      "chip": "88.3% test accuracy",
+      "repo": "EEG-Driven-Motor-Imagery-Classification-for-Gamified-Stroke-Rehabilitation",
+      "href": "https://github.com/therajpoots/EEG-Driven-Motor-Imagery-Classification-for-Gamified-Stroke-Rehabilitation"
+    },
+    {
+      "id": "medargue",
+      "title": "MedArgue",
+      "kind": "Multi-agent clinical AI",
+      "accent": "#ffc48c",
+      "text": "AI agents argue over a patient case until a ranked differential remains, every citation checked against its DOI.",
+      "chip": "MCP · FastAPI · Kotlin",
+      "private": true,
+      "note": "on my portfolio",
+      "href": "https://talha-biomedical.netlify.app/"
+    },
+    {
+      "id": "glioma-mri",
+      "title": "Glioma MRI",
+      "kind": "Medical imaging · explainable AI",
+      "accent": "#ff8f73",
+      "text": "An Attention U-Net outlines lower-grade gliomas, a self-attention CNN classifies them, and Grad-CAM shows where it looked.",
+      "chip": "PyTorch · Flask",
+      "repo": "brain-cancer-detection",
+      "href": "https://github.com/therajpoots/brain-cancer-detection"
+    },
+    {
+      "id": "breast-xai",
+      "title": "Breast cancer XAI",
+      "kind": "Ultrasound · mammography · XAI",
+      "accent": "#ff7ad9",
+      "text": "Lesion segmentation and a classifier with attention maps, statistical validation and reports grounded in BI-RADS and NCCN.",
+      "chip": "PyTorch · FastAPI · React",
+      "repo": "MAMOGRAPHY-CANCER-DETECTION",
+      "href": "https://github.com/therajpoots/MAMOGRAPHY-CANCER-DETECTION"
+    },
+    {
+      "id": "shipforge",
+      "title": "ShipForge-MCP",
+      "kind": "Agentic AI · naval architecture",
+      "accent": "#5ad7ff",
+      "text": "Six engineering MCP servers (hydrodynamics, DNV scantlings, hull-girder FEA, fatigue) and an agent that optimises the hull.",
+      "chip": "Model Context Protocol",
+      "repo": "ShipForge-MCP",
+      "href": "https://github.com/therajpoots/ShipForge-MCP"
     }
   ]
 }

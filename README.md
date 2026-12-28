@@ -9,7 +9,6 @@
   <a href="https://talha-biomedical.netlify.app/"><img src="assets/links/portfolio.svg" height="36" alt="Portfolio"></a>
   <a href="https://scholar.google.com/citations?user=5fxhlsQAAAAJ&hl=en"><img src="assets/links/scholar.svg" height="36" alt="Google Scholar"></a>
   <a href="https://www.linkedin.com/in/rana-talha-khalid-a0759923b"><img src="assets/links/linkedin.svg" height="36" alt="LinkedIn"></a>
-  <a href="https://www.researchgate.net/profile/Rana-Khalid-11"><img src="assets/links/researchgate.svg" height="36" alt="ResearchGate"></a>
   <a href="https://orcid.org/0009-0000-0481-3525"><img src="assets/links/orcid.svg" height="36" alt="ORCID"></a>
   <a href="https://talha-biomedical.netlify.app/Rana-Talha-Khalid-CV.pdf"><img src="assets/links/cv.svg" height="36" alt="CV"></a>
 </p>
@@ -20,6 +19,25 @@
 
 <p align="center">
   <sub>My bench, built in three.js: the code for an ECG patch on one hologram, the patch itself on the other. <a href="https://therajpoots.github.io/therajpoots/">Walk into the 3D lab</a> and move your mouse.</sub>
+</p>
+
+## Projects
+
+<p>
+  <a href="https://github.com/therajpoots/Biosim"><img src="assets/cards/biosim.webp" width="49%" alt="Biosim: Python library · on PyPI. Realistic ECG, EEG, EMG, PPG, EDA and breathing signals, ruined the way real life does: drift, motion, mains hum and lost packets."></a>
+  <a href="https://github.com/therajpoots/pulse-system-monitor"><img src="assets/cards/pulse.webp" width="49%" alt="Pulse: System monitor · Rust. One small file in place of five tools: the real GPU load while a model trains, FPS, temperatures and a map of where your data goes."></a>
+</p>
+<p>
+  <a href="https://github.com/therajpoots/UPEC-A-Multi-Modal-AI-Powered-Device-for-Portable-ECG-PCG-and-PPG-Cardiac-Diagnostics"><img src="assets/cards/upec.webp" width="49%" alt="UPEC: Wearable cardiac device. Records ECG, heart sounds and pulse at the same moment; a hybrid CNN-Transformer flags arrhythmia and heart disease in real time."></a>
+  <a href="https://github.com/therajpoots/EEG-Driven-Motor-Imagery-Classification-for-Gamified-Stroke-Rehabilitation"><img src="assets/cards/stroke-rehab.webp" width="49%" alt="Think it, move it: EEG · stroke rehabilitation. Imagine closing your hand and the hand on screen closes. A CNN-Transformer reads one EEG channel and rewards the effort."></a>
+</p>
+<p>
+  <a href="https://talha-biomedical.netlify.app/"><img src="assets/cards/medargue.webp" width="49%" alt="MedArgue: Multi-agent clinical AI. AI agents argue over a patient case until a ranked differential remains, every citation checked against its DOI."></a>
+  <a href="https://github.com/therajpoots/brain-cancer-detection"><img src="assets/cards/glioma-mri.webp" width="49%" alt="Glioma MRI: Medical imaging · explainable AI. An Attention U-Net outlines lower-grade gliomas, a self-attention CNN classifies them, and Grad-CAM shows where it looked."></a>
+</p>
+<p>
+  <a href="https://github.com/therajpoots/MAMOGRAPHY-CANCER-DETECTION"><img src="assets/cards/breast-xai.webp" width="49%" alt="Breast cancer XAI: Ultrasound · mammography · XAI. Lesion segmentation and a classifier with attention maps, statistical validation and reports grounded in BI-RADS and NCCN."></a>
+  <a href="https://github.com/therajpoots/ShipForge-MCP"><img src="assets/cards/shipforge.webp" width="49%" alt="ShipForge-MCP: Agentic AI · naval architecture. Six engineering MCP servers (hydrodynamics, DNV scantlings, hull-girder FEA, fatigue) and an agent that optimises the hull."></a>
 </p>
 
 ## Toolbox

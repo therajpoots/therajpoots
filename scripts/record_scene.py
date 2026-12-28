@@ -99,7 +99,7 @@ def stop_browser(process: subprocess.Popen, profile: Path) -> None:
         subprocess.run(["powershell", "-NoProfile", "-Command", script], capture_output=True)
 
 
-def render(frames: int, fps: int, start: float, width: int, height: int, timeout: float, extra: str = "") -> list[Image.Image]:
+def render(frames: int, fps: int, start: float, width: int, height: int, timeout: float, extra: str = "", page: str = "index.html") -> list[Image.Image]:
     Recorder.frames.clear()
     Recorder.logs.clear()
     Recorder.done.clear()
@@ -107,7 +107,7 @@ def render(frames: int, fps: int, start: float, width: int, height: int, timeout
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Recorder)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     profile = Path(tempfile.mkdtemp(prefix="scene-recorder-"))
-    url = f"http://127.0.0.1:{port}/index.html?record=1&frames={frames}&fps={fps}&start={start}&w={width}&h={height}{extra}"
+    url = f"http://127.0.0.1:{port}/{page}?record=1&frames={frames}&fps={fps}&start={start}&w={width}&h={height}{extra}"
     process = subprocess.Popen(
         [
             find_browser(),
@@ -151,12 +151,13 @@ def main() -> None:
     parser.add_argument("--poster", type=int, default=64, help="frame saved as the still image")
     parser.add_argument("--method", type=int, default=4, help="WebP effort, 0 to 6")
     parser.add_argument("--still", nargs=2, metavar=("SECONDS", "PNG"), help="render one frame and stop")
-    parser.add_argument("--extra", default="", help="more query parameters for the page, e.g. &yaw=-0.2")
+    parser.add_argument("--extra", default="", help="more query parameters for the page, e.g. &cam=...")
+    parser.add_argument("--page", default="index.html", help="the page in docs/ to film")
     args = parser.parse_args()
 
     if args.still:
         seconds, path = float(args.still[0]), Path(args.still[1])
-        image = render(1, args.fps, seconds, args.width, args.height, 120, args.extra)[0]
+        image = render(1, args.fps, seconds, args.width, args.height, 120, args.extra, args.page)[0]
         image.save(path)
         print(f"saved {path}")
         return
