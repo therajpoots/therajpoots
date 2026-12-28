@@ -1,7 +1,7 @@
 <a href="https://therajpoots.github.io/therajpoots/">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/therajpoots/therajpoots/main/assets/monitor.png">
-    <img src="assets/monitor.webp" width="100%" alt="A bedside patient monitor rendered in three.js. Its screen reads Rana Talha Khalid, biomedical engineer, Lahore, and sweeps an ECG, a pulse wave and breathing beside heart rate 75, SpO2 98, respiration 15 and blood pressure 118/76. A noisy raw signal flows into the monitor from the left and a clean one flows out on the right.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/therajpoots/therajpoots/main/assets/lab.png">
+    <img src="assets/lab.webp" width="100%" alt="A 3D lab made in three.js. Rana Talha Khalid, in a lab coat and glasses, types on a laptop at his bench. The code for a wearable ECG patch scrolls on a hologram beside him, the patch itself comes apart and goes back together above a projector, an oscilloscope shows the heartbeat, and a 3D printer prints a heart. A neon sign reads: Rana Talha Khalid, build something new.">
   </picture>
 </a>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <sub>The monitor is a three.js scene: a raw signal comes in on the left, a clean one leaves on the right. <a href="https://therajpoots.github.io/therajpoots/">Open it live</a> and move your mouse.</sub>
+  <sub>My bench, built in three.js: the code for an ECG patch on one hologram, the patch itself on the other. <a href="https://therajpoots.github.io/therajpoots/">Walk into the 3D lab</a> and move your mouse.</sub>
 </p>
 
 ## Toolbox

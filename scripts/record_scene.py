@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Records one loop of the three.js monitor in docs/ as the animated header of the profile.
+"""Records one loop of the three.js scene in docs/ as the animated header of the profile.
 
 GitHub cannot run JavaScript in a README, so the page renders itself frame by frame in a
 headless Edge or Chrome and posts every frame back to this script; the frames become
-assets/monitor.webp, and one of them the still assets/monitor.png.
+assets/lab.webp, and one of them the still assets/lab.png.
 
     pip install pillow
-    python scripts/record_monitor.py                  # one loop: 100 frames, 1280 x 600, 25 fps
-    python scripts/record_monitor.py --still 1.3 out.png   # a single frame, for checking
+    python scripts/record_scene.py                    # one loop: 120 frames, 1280 x 600, 20 fps
+    python scripts/record_scene.py --still 3.2 out.png     # a single frame, for checking
 """
 
 from __future__ import annotations
@@ -106,7 +106,7 @@ def render(frames: int, fps: int, start: float, width: int, height: int, timeout
     port = free_port()
     server = http.server.ThreadingHTTPServer(("127.0.0.1", port), Recorder)
     threading.Thread(target=server.serve_forever, daemon=True).start()
-    profile = Path(tempfile.mkdtemp(prefix="monitor-recorder-"))
+    profile = Path(tempfile.mkdtemp(prefix="scene-recorder-"))
     url = f"http://127.0.0.1:{port}/index.html?record=1&frames={frames}&fps={fps}&start={start}&w={width}&h={height}{extra}"
     process = subprocess.Popen(
         [
@@ -121,11 +121,11 @@ def render(frames: int, fps: int, start: float, width: int, height: int, timeout
             "--force-device-scale-factor=1",
             f"--window-size={width},{height}",
             f"--user-data-dir={profile}",
-            *(["--enable-logging=stderr", "--v=0"] if os.environ.get("MONITOR_BROWSER_LOG") else []),
+            *(["--enable-logging=stderr", "--v=0"] if os.environ.get("SCENE_BROWSER_LOG") else []),
             url,
         ],
         stdout=subprocess.DEVNULL,
-        stderr=open(os.environ["MONITOR_BROWSER_LOG"], "w") if os.environ.get("MONITOR_BROWSER_LOG") else subprocess.DEVNULL,
+        stderr=open(os.environ["SCENE_BROWSER_LOG"], "w") if os.environ.get("SCENE_BROWSER_LOG") else subprocess.DEVNULL,
     )
     try:
         deadline = time.time() + timeout
@@ -143,12 +143,13 @@ def render(frames: int, fps: int, start: float, width: int, height: int, timeout
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--frames", type=int, default=100)
-    parser.add_argument("--fps", type=int, default=25)
+    parser.add_argument("--frames", type=int, default=120)
+    parser.add_argument("--fps", type=int, default=20)
     parser.add_argument("--width", type=int, default=1280)
     parser.add_argument("--height", type=int, default=600)
     parser.add_argument("--quality", type=int, default=80)
-    parser.add_argument("--poster", type=int, default=31, help="frame saved as the still image")
+    parser.add_argument("--poster", type=int, default=64, help="frame saved as the still image")
+    parser.add_argument("--method", type=int, default=4, help="WebP effort, 0 to 6")
     parser.add_argument("--still", nargs=2, metavar=("SECONDS", "PNG"), help="render one frame and stop")
     parser.add_argument("--extra", default="", help="more query parameters for the page, e.g. &yaw=-0.2")
     args = parser.parse_args()
@@ -164,8 +165,8 @@ def main() -> None:
     frames = render(args.frames, args.fps, 0.0, args.width, args.height, 600, args.extra)
     rendered = time.time() - began
     ASSETS.mkdir(exist_ok=True)
-    frames[args.poster % len(frames)].save(ASSETS / "monitor.png", optimize=True)
-    output = ASSETS / "monitor.webp"
+    frames[args.poster % len(frames)].save(ASSETS / "lab.png", optimize=True)
+    output = ASSETS / "lab.webp"
     frames[0].save(
         output,
         save_all=True,
@@ -173,11 +174,11 @@ def main() -> None:
         duration=round(1000 / args.fps),
         loop=0,
         quality=args.quality,
-        method=6,
+        method=args.method,
     )
     print(
         f"rendered {len(frames)} frames in {rendered:.0f} s; "
-        f"{output.name} {output.stat().st_size / 1e6:.2f} MB, monitor.png {(ASSETS / 'monitor.png').stat().st_size / 1e3:.0f} kB"
+        f"{output.name} {output.stat().st_size / 1e6:.2f} MB, lab.png {(ASSETS / 'lab.png').stat().st_size / 1e3:.0f} kB"
     )
 
 
