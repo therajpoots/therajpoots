@@ -37,7 +37,7 @@
 </p>
 <p>
   <a href="https://github.com/therajpoots/MAMOGRAPHY-CANCER-DETECTION"><img src="assets/cards/breast-xai.webp" width="49%" alt="Breast cancer XAI: Ultrasound · mammography · XAI. Lesion segmentation and a classifier with attention maps, statistical validation and reports grounded in BI-RADS and NCCN."></a>
-  <a href="https://github.com/therajpoots/ShipForge-MCP"><img src="assets/cards/shipforge.webp" width="49%" alt="ShipForge-MCP: Agentic AI · naval architecture. Six engineering MCP servers (hydrodynamics, DNV scantlings, hull-girder FEA, fatigue) and an agent that optimises the hull."></a>
+  <a href="https://github.com/therajpoots/bolo"><img src="assets/cards/bolo.webp" width="49%" alt="Bolo: Voice dictation · Rust. Hold one key, speak Roman Urdu or English, and the words appear at your cursor in any app. Everything runs on your own computer."></a>
 </p>
 
 ## Toolbox

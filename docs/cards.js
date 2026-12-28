@@ -845,6 +845,171 @@ const CARDS = {
       },
     };
   },
+
+  // Bolo: hold one key and speak. The mini of dark glass floats above the laptop; its bars are
+  // green while you speak and blue while Bolo writes, and then the words stand at the cursor.
+  bolo() {
+    stage('#62dcc4', { glowY: 0.85 });
+    const GREEN = new THREE.Color('#15803d');
+    const BLUE = new THREE.Color('#1d4ed8');
+    const REST = new THREE.Color('#8b929a');
+    // Loudness that rises and falls like speech, as in Bolo's own pictures.
+    const loudness = (s) => clamp(0.55 + 0.35 * Math.sin(s * 5.1) + 0.25 * Math.sin(s * 13.7), 0.05, 1);
+
+    // The laptop
+    const laptop = new THREE.Group();
+    laptop.position.set(0.05, 0, 0.05);
+    laptop.rotation.y = -0.26;
+    scene.add(laptop);
+    const shell = standard('#2b2d33', 0.32, 0.7);
+    add(laptop, rbox(1.9, 0.06, 1.24, 0.04), shell, 0, 0.03, 0);
+    const keys = canvasTexture(1024, 380, (g, w, h) => {
+      g.fillStyle = '#0c0d10';
+      g.fillRect(0, 0, w, h);
+      const gap = 10;
+      const rowHeight = (h - 30 - gap * 4) / 5;
+      for (let row = 0; row < 5; row++) {
+        const widths = row === 4 ? [1, 1, 1, 1.3, 6.2, 1.3, 1, 1, 1] : Array(14).fill(1);
+        const unit = (w - 30 - gap * (widths.length - 1)) / widths.reduce((a, b) => a + b, 0);
+        let x = 15;
+        for (const share of widths) {
+          g.fillStyle = '#1b1d22';
+          g.beginPath();
+          g.roundRect(x, 15 + row * (rowHeight + gap), share * unit, rowHeight, 8);
+          g.fill();
+          x += share * unit + gap;
+        }
+      }
+    });
+    add(laptop, new THREE.PlaneGeometry(1.66, 0.6), new THREE.MeshStandardMaterial({ map: keys, roughness: 0.75, metalness: 0.1 }), 0, 0.0605, -0.13, { rx: -Math.PI / 2, cast: false });
+    add(laptop, rbox(0.62, 0.004, 0.34, 0.02), standard('#35373d', 0.28, 0.6), 0, 0.061, 0.38, { cast: false });
+    const lid = new THREE.Group();
+    lid.position.set(0, 0.06, -0.6);
+    lid.rotation.x = -0.2;
+    laptop.add(lid);
+    add(lid, rbox(1.9, 1.2, 0.045, 0.04), shell, 0, 0.6, -0.022);
+    const screen = document.createElement('canvas');
+    screen.width = 1024;
+    screen.height = 640;
+    const screenTexture = new THREE.CanvasTexture(screen);
+    screenTexture.colorSpace = THREE.SRGBColorSpace;
+    screenTexture.anisotropy = 8;
+    add(lid, new THREE.PlaneGeometry(1.8, 1.125), new THREE.MeshBasicMaterial({ map: screenTexture, toneMapped: false }), 0, 0.615, 0.0015, { cast: false, receive: false });
+    const lens = add(lid, ball(0.012, 12), glowing(GREEN, 0), 0, 1.19, 0.004, { cast: false });
+    const lines = ['Kal subah 10 baje meeting hai,', 'laptop saath le aana.'];
+    function paintScreen(written, caret) {
+      const g = screen.getContext('2d');
+      const { width: w, height: h } = screen;
+      const sky = g.createLinearGradient(0, 0, 0, h);
+      sky.addColorStop(0, '#121821');
+      sky.addColorStop(1, '#0a0d12');
+      g.fillStyle = sky;
+      g.fillRect(0, 0, w, h);
+      // A note, with what was written before.
+      g.fillStyle = '#171d26';
+      g.beginPath();
+      g.roundRect(64, 70, w - 128, h - 120, 24);
+      g.fill();
+      g.strokeStyle = 'rgba(248, 233, 224, 0.09)';
+      g.lineWidth = 2;
+      g.stroke();
+      g.fillStyle = 'rgba(248, 233, 224, 0.5)';
+      g.font = "600 30px 'Mona Sans'";
+      g.fillText('Notes', 112, 136);
+      g.fillStyle = 'rgba(248, 233, 224, 0.13)';
+      [0.82, 0.68, 0.76].forEach((share, k) => {
+        g.beginPath();
+        g.roundRect(112, 186 + k * 52, (w - 224) * share, 20, 10);
+        g.fill();
+      });
+      g.font = "600 50px 'Mona Sans'";
+      let x = 112;
+      let y = 408;
+      if (written > 0) {
+        g.fillStyle = `rgba(248, 233, 224, ${0.96 * written})`;
+        lines.forEach((line, k) => g.fillText(line, 112, 408 + k * 70));
+        y = 408 + (lines.length - 1) * 70;
+        x = 112 + g.measureText(lines.at(-1)).width + 8;
+      }
+      if (caret) {
+        g.fillStyle = '#62dcc4';
+        g.fillRect(x, y - 44, 5, 56);
+      }
+      screenTexture.needsUpdate = true;
+    }
+
+    // The mini at the top of the screen, below the camera, larger than in real life: dark glass
+    // with a bright rim
+    const pill = new THREE.Group();
+    pill.position.set(0, 1.08, 0.16);
+    lid.add(pill);
+    const LENGTH = 0.66;
+    const RADIUS = 0.115;
+    const DEPTH = 0.4;
+    add(
+      pill,
+      new THREE.CapsuleGeometry(RADIUS, LENGTH, 12, 48),
+      new THREE.MeshPhysicalMaterial({ color: '#050607', roughness: 0.1, metalness: 0.25, clearcoat: 1, clearcoatRoughness: 0.04, transparent: true, opacity: 0.93 }),
+      0, 0, 0,
+      { rz: Math.PI / 2, scale: [1, 1, DEPTH], cast: false },
+    );
+    const stadium = (inset, z) => {
+      const points = [];
+      const radius = RADIUS - inset;
+      for (let k = 0; k < 160; k++) {
+        const a = (k / 160) * TAU;
+        const side = Math.cos(a) >= 0 ? 1 : -1;
+        points.push(new THREE.Vector3(side * (LENGTH / 2) + radius * Math.cos(a), radius * Math.sin(a), z));
+      }
+      return new THREE.CatmullRomCurve3(points, true);
+    };
+    const rimMaterial = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(1.6), toneMapped: false });
+    add(pill, new THREE.TubeGeometry(stadium(0, 0.004), 320, 0.0055, 8, true), rimMaterial, 0, 0, 0, { cast: false });
+    const innerMaterial = new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(0.55), transparent: true, opacity: 0.7, toneMapped: false });
+    add(pill, new THREE.TubeGeometry(stadium(0.017, RADIUS * DEPTH * 0.72), 320, 0.0026, 6, true), innerMaterial, 0, 0, 0, { cast: false });
+    for (const side of [-1, 1]) {
+      add(pill, ball(0.012, 12), new THREE.MeshBasicMaterial({ color: new THREE.Color('#ffffff').multiplyScalar(3), toneMapped: false }), side * (LENGTH / 2), RADIUS * 0.96, 0.012, { cast: false });
+    }
+    const barMaterial = glowing(REST, 1.2);
+    const bars = Array.from({ length: 7 }, (_, k) => add(pill, rbox(0.03, 1, 0.02, 0.01), barMaterial, (k - 3) * 0.06, 0, RADIUS * DEPTH + 0.01, { cast: false }));
+
+    // The voice, on its way to the mini
+    const voice = trace('#22c55e', 3, 220);
+    laptop.updateMatrixWorld(true);
+    const from = new THREE.Vector3(-1.75, 0.62, 1.0);
+    const to = lid.localToWorld(new THREE.Vector3(-LENGTH / 2 - RADIUS - 0.03, 1.08, 0.17));
+
+    return {
+      camera: [0.62, 1.3, 2.75, 0.02, 0.66, 0.0, 34],
+      lift: 66,
+      update(t) {
+        const speak = smooth(0.15, 0.4, t) * (1 - smooth(1.95, 2.2, t));
+        const work = smooth(2.0, 2.2, t) * (1 - smooth(2.65, 2.85, t));
+        const written = smooth(2.72, 2.9, t) * (1 - smooth(3.7, 3.95, t));
+        const colour = REST.clone().lerp(GREEN, clamp(speak * 1.5, 0, 1)).lerp(BLUE, work);
+        barMaterial.emissive.copy(colour);
+        barMaterial.emissiveIntensity = 1.1 + 2.2 * Math.max(speak, work);
+        bars.forEach((bar, k) => {
+          const place = (k - 3) / 4;
+          const rhythm = 0.66 + 0.34 * Math.sin(t * (8 + ((k * 5) % 7)) + k * 2.4);
+          const spoken = loudness(t) ** 0.8 * rhythm * (1 - 0.6 * place * place) * speak;
+          const wave = 0.55 * Math.max(0, Math.sin(t * 6 - k * 0.7)) ** 2 * work;
+          bar.scale.y = 0.03 + 0.15 * Math.max(spoken, wave);
+        });
+        pill.position.y = 1.08 + 0.01 * Math.sin((TAU * t) / LOOP);
+        lens.material.emissiveIntensity = 3 * speak;
+        voice.set((s, point) => {
+          point.lerpVectors(from, to, s);
+          point.y += 0.2 * Math.sin(Math.PI * s);
+          const u = s * 7 - t * 3.2;
+          const swell = 0.5 + 0.5 * Math.sin(TAU * (s * 1.6 - t * 0.8));
+          point.y += 0.08 * speak * swell * (Math.sin(TAU * u) + 0.35 * Math.sin(TAU * 2.3 * u + 1));
+          return ends(s, 0.06, 0.12) * speak;
+        });
+        paintScreen(written, written > 0.5 ? Math.floor(t * 2) % 2 === 0 : t < 2.7);
+      },
+    };
+  },
 };
 
 // ---------------------------------------------------------------------------------- running

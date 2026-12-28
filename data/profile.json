@@ -255,14 +255,14 @@
       "href": "https://github.com/therajpoots/MAMOGRAPHY-CANCER-DETECTION"
     },
     {
-      "id": "shipforge",
-      "title": "ShipForge-MCP",
-      "kind": "Agentic AI · naval architecture",
-      "accent": "#5ad7ff",
-      "text": "Six engineering MCP servers (hydrodynamics, DNV scantlings, hull-girder FEA, fatigue) and an agent that optimises the hull.",
-      "chip": "Model Context Protocol",
-      "repo": "ShipForge-MCP",
-      "href": "https://github.com/therajpoots/ShipForge-MCP"
+      "id": "bolo",
+      "title": "Bolo",
+      "kind": "Voice dictation · Rust",
+      "accent": "#62dcc4",
+      "text": "Hold one key, speak Roman Urdu or English, and the words appear at your cursor in any app. Everything runs on your own computer.",
+      "chip": "Windows · offline · MIT",
+      "repo": "bolo",
+      "href": "https://github.com/therajpoots/bolo"
     }
   ]
 }
