@@ -94,7 +94,8 @@ def overlay(project: dict) -> tuple[Image.Image, Image.Image]:
         alpha = 0 if y < 250 else min(246, int(246 * ((y - 250) / 80) ** 1.4)) if y < 330 else 246
         for x in range(WIDTH):
             pixels[x, y] = (*INK, alpha)
-    draw = ImageDraw.Draw(layer)
+    marks = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(marks)
 
     draw.ellipse((30, 342, 40, 352), fill=accent)
     spaced(draw, (50, 352), project["kind"].upper(), LABEL, accent, 2.2)
@@ -127,6 +128,8 @@ def overlay(project: dict) -> tuple[Image.Image, Image.Image]:
         draw.text((30, 428 + index * 25), line, font=BODY, fill=(*IVORY, 205), anchor="ls")
 
     draw.rounded_rectangle((0.5, 0.5, WIDTH - 1.5, HEIGHT - 1.5), radius=22, outline=(*IVORY, 40), width=2)
+    # Drawing replaces pixels; compositing keeps the dark band under the text and chips.
+    layer = Image.alpha_composite(layer, marks)
     mask = Image.new("L", (WIDTH, HEIGHT), 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, WIDTH - 1, HEIGHT - 1), radius=22, fill=255)
     return layer, mask
