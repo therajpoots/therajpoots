@@ -235,14 +235,14 @@
       "href": "https://talha-biomedical.netlify.app/"
     },
     {
-      "id": "glioma-mri",
-      "title": "Glioma MRI",
-      "kind": "Medical imaging · explainable AI",
-      "accent": "#ff8f73",
-      "text": "An Attention U-Net outlines lower-grade gliomas, a self-attention CNN classifies them, and Grad-CAM shows where it looked.",
-      "chip": "PyTorch · Flask",
-      "repo": "brain-cancer-detection",
-      "href": "https://github.com/therajpoots/brain-cancer-detection"
+      "id": "fiduwave",
+      "title": "Fiduwave",
+      "kind": "Biosignal analysis · Rust",
+      "accent": "#54efd2",
+      "text": "Build repeatable EEG, EMG and ECG pipelines offline. Change the filter settings to see how much the results shift.",
+      "chip": "312 blocks · 59 pipelines",
+      "repo": "Fiduwave",
+      "href": "https://github.com/therajpoots/Fiduwave"
     },
     {
       "id": "breast-xai",

@@ -573,120 +573,67 @@ const CARDS = {
     };
   },
 
-  // A brain in wireframe with the glioma glowing inside, the scan plane through it, and the slice it cuts.
-  'glioma-mri'() {
-    stage(P.orange);
-    const brain = new THREE.Group();
-    brain.position.set(-0.55, 0.62, 0);
-    scene.add(brain);
-    const shape = new THREE.IcosahedronGeometry(0.55, 5);
-    const position = shape.attributes.position;
-    const v = new THREE.Vector3();
-    for (let i = 0; i < position.count; i++) {
-      v.fromBufferAttribute(position, i);
-      const folds = 1 + 0.045 * Math.sin(v.x * 21) * Math.sin(v.y * 19 + 1) * Math.sin(v.z * 23 + 2);
-      const fissure = 1 - 0.12 * Math.exp(-((v.x / 0.06) ** 2)) * Math.max(0, v.y / 0.55);
-      v.multiplyScalar(folds * fissure);
-      position.setXYZ(i, v.x * 0.82, v.y * 0.72, v.z * 1.0);
-    }
-    shape.computeVertexNormals();
-    add(brain, shape, new THREE.MeshStandardMaterial({ color: '#f2b7a6', roughness: 0.6, transparent: true, opacity: 0.28, depthWrite: false }), 0, 0, 0, { cast: false });
-    brain.add(new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(0.55, 3).scale(0.84, 0.74, 1.02)), holoLines(P.orange, 0.9)));
-    const tumour = add(brain, new THREE.IcosahedronGeometry(0.12, 3), glowing(P.orange, 2.2), 0.2, 0.14, 0.16, { cast: false });
-    const tp = tumour.geometry.attributes.position;
-    for (let i = 0; i < tp.count; i++) {
-      v.fromBufferAttribute(tp, i).multiplyScalar(1 + 0.2 * Math.sin(v.x * 50) * Math.sin(v.y * 47) * Math.sin(v.z * 53));
-      tp.setXYZ(i, v.x, v.y, v.z);
-    }
-    tumour.geometry.computeVertexNormals();
-    const cut = new THREE.Group();
-    brain.add(cut);
-    add(cut, new THREE.PlaneGeometry(1.25, 1.35), holoFill(P.orange, 0.08), 0, 0, 0, { rx: -Math.PI / 2, cast: false, receive: false });
-    const cutEdges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.25, 1.35)), holoLines(P.orange, 2.4));
-    cutEdges.rotation.x = -Math.PI / 2;
-    cut.add(cutEdges);
-
-    // the slice, as a film standing beside the brain
-    const slice = canvasTexture(400, 400, (g, w, h) => {
-      g.fillStyle = '#050405';
-      g.fillRect(0, 0, w, h);
-      g.save();
-      g.translate(w / 2, h / 2 + 6);
-      g.strokeStyle = 'rgba(235,235,240,0.75)';
-      g.lineWidth = 5;
-      g.beginPath();
-      g.ellipse(0, 0, 138, 164, 0, 0, TAU);
-      g.stroke();
-      g.fillStyle = 'rgba(150,150,158,1)';
-      g.beginPath();
-      for (let a = 0; a <= 160; a++) {
-        const angle = (a / 160) * TAU;
-        const wobble = 1 + 0.03 * Math.sin(angle * 23) + 0.02 * Math.sin(angle * 37 + 1);
-        const x = Math.cos(angle) * 126 * wobble;
-        const y = Math.sin(angle) * 152 * wobble;
-        if (a === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
+  // A recording moves through an adjustable filter and comes out as a clean trace.
+  fiduwave() {
+    const mint = '#54efd2';
+    stage(mint, { pedestal: false, grid: true, glowY: 0.75 });
+    const tones = ['#ff9666', '#86aeff', mint];
+    const floor = standard('#122432', 0.32, 0.48);
+    const tiles = tones.map((colour, index) => {
+      const tile = new THREE.Group();
+      tile.position.set(1.39 * (index - 1), 0.77, 0);
+      tile.rotation.set(-0.18, (1 - index) * 0.32, 0);
+      scene.add(tile);
+      add(tile, rbox(1.08, 1.08, 0.22, 0.095), floor);
+      add(tile, rbox(1.05, 1.05, 0.04, 0.019), glowing(colour, 0.95), 0, 0, 0.079);
+      add(tile, rbox(1.012, 1.012, 0.07, 0.035), standard('#091621', 0.6), 0, 0, 0.105);
+      const caption = canvasTexture(400, 80, (g, w, h) => {
+        g.font = "600 42px 'Mona Sans'";
+        g.fillStyle = colour;
+        g.letterSpacing = '5px';
+        g.textAlign = 'center';
+        g.fillText(['INPUT', 'FILTER', 'OUTPUT'][index], w / 2, 56);
+      });
+      add(tile, new THREE.PlaneGeometry(0.9, 0.18), new THREE.MeshBasicMaterial({
+        map: caption, transparent: true, depthWrite: false,
+      }), 0, -0.343, 0.148, { cast: false });
+      if (index === 1) return { tile };
+      for (let i = -2; i <= 2; i++) {
+        add(tile, new THREE.PlaneGeometry(0.88, 0.004), holoFill(colour, 0.14), 0, 0.1 + i * 0.128, 0.145);
       }
-      g.fill();
-      g.fillStyle = 'rgba(205,205,212,1)';
-      for (let k = 0; k < 40; k++) {
-        const angle = random() * TAU;
-        const r = 40 + random() * 70;
-        g.beginPath();
-        g.ellipse(Math.cos(angle) * r, Math.sin(angle) * r * 1.2, 10 + random() * 14, 4 + random() * 6, angle, 0, TAU);
-        g.fill();
-      }
-      g.fillStyle = 'rgba(25,25,30,1)';
-      g.beginPath();
-      g.ellipse(-18, -8, 13, 44, 0.22, 0, TAU);
-      g.ellipse(18, -8, 13, 44, -0.22, 0, TAU);
-      g.fill();
-      g.fillStyle = 'rgba(25,25,30,1)';
-      g.fillRect(-3, -150, 6, 300);
-      const heat = g.createRadialGradient(62, -52, 0, 62, -52, 92);
-      heat.addColorStop(0, 'rgba(255,236,140,0.95)');
-      heat.addColorStop(0.4, 'rgba(255,120,70,0.7)');
-      heat.addColorStop(1, 'rgba(255,90,60,0)');
-      g.fillStyle = heat;
-      g.beginPath();
-      g.arc(62, -52, 92, 0, TAU);
-      g.fill();
-      g.strokeStyle = 'rgba(255,143,115,1)';
-      g.lineWidth = 4;
-      g.beginPath();
-      for (let a = 0; a <= 60; a++) {
-        const angle = (a / 60) * TAU;
-        const r = 38 * (1 + 0.15 * Math.sin(angle * 4) + 0.08 * Math.sin(angle * 9));
-        const x = 62 + Math.cos(angle) * r;
-        const y = -52 + Math.sin(angle) * r;
-        if (a === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      }
-      g.stroke();
-      g.restore();
-      g.fillStyle = 'rgba(248,233,224,0.75)';
-      g.font = "600 22px 'Mona Sans'";
-      g.fillText('T2 FLAIR', 18, 34);
-      g.fillStyle = 'rgba(255,143,115,1)';
-      g.fillText('segmented', w - 128, 34);
+      return { tile, signal: trace(colour, 3, 220, tile) };
     });
-    const film = new THREE.Group();
-    film.position.set(0.78, 0.78, 0.05);
-    film.rotation.y = -0.32;
-    scene.add(film);
-    add(film, new THREE.PlaneGeometry(1.06, 1.06), new THREE.MeshBasicMaterial({ map: slice, color: new THREE.Color(1.15, 1.15, 1.15), toneMapped: false, side: THREE.DoubleSide }), 0, 0, 0, { cast: false });
-    add(film, new THREE.RingGeometry(0.0, 0.0, 4), holoFill(P.orange, 0), 0, 0, 0);
-    film.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(1.08, 1.08)), holoLines(P.orange, 2.2)));
-    const scanLine = add(film, new THREE.PlaneGeometry(1.06, 0.012), new THREE.MeshBasicMaterial({ color: new THREE.Color(P.orange).multiplyScalar(2.4), transparent: true, opacity: 0.9, toneMapped: false }), 0, 0, 0.004, { cast: false });
+    const sliders = [-1, 0, 1].map((i) => {
+      const x = i * 0.225;
+      add(tiles[1].tile, rbox(0.026, 0.57, 0.026), glowing('#7299e6', 0.6), x, 0.09, 0.16);
+      return add(tiles[1].tile, rbox(0.16, 0.075, 0.095), glowing(i ? '#83aaff' : mint, 1), x, 0.08, 0.2);
+    });
+    const packets = [-1, 1].map((i) => {
+      const colour = i < 0 ? tones[0] : mint;
+      add(scene, rbox(0.48, 0.02, 0.02), glowing(colour, 0.68), i * 0.7, 0.8, 0.13);
+      return add(scene, ball(0.038, 16), glowing(colour, 2), 0, 0.8, 0.13, { cast: false });
+    });
     return {
-      camera: [0.75, 1.5, 3.7, 0.2, 0.82, 0, 34],
-      lift: 70,
+      camera: [0, 2.12, 4.35, 0, 0.68, 0, 32],
+      lift: 55,
       update(t) {
-        const sweep = Math.sin((TAU * t) / LOOP);
-        brain.rotation.y = 0.5 * Math.sin((TAU * t) / LOOP) + 0.5;
-        cut.position.y = 0.36 * sweep;
-        scanLine.position.y = 0.48 * sweep;
-        tumour.material.emissiveIntensity = 1.8 + 1.4 * cycle(t, 2);
+        const phase = t / LOOP;
+        for (const index of [0, 2]) {
+          tiles[index].signal.set((s, point) => {
+            const u = 1.72 * s - 2 * phase - 0.18 * index;
+            const offset = index === 0 ? 0.55 * noise(2 * u) + 0.13 * Math.cos(TAU * u) : 0;
+            point.set((s - 0.5) * 0.91, 0.015 + (ecg(u) + offset) * 0.303, 0.16);
+            return ends(s, 0.045, 0.045) * 0.68;
+          });
+        }
+        sliders.forEach((knob, i) => {
+          knob.position.y = 0.09 + 0.174 * Math.sin(TAU * phase + i * 2.2);
+        });
+        packets.forEach((dot, i) => {
+          const progress = wrap(phase * 4 - i * 0.45);
+          dot.position.x = (i - 0.5) * 1.4 + 0.34 * (progress - 0.5);
+          dot.scale.setScalar(Math.sin(progress * Math.PI));
+        });
       },
     };
   },

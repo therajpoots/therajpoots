@@ -33,7 +33,7 @@
 </p>
 <p>
   <a href="https://talha-biomedical.netlify.app/"><img src="assets/cards/medargue.webp" width="49%" alt="MedArgue: Multi-agent clinical AI. AI agents argue over a patient case until a ranked differential remains, every citation checked against its DOI."></a>
-  <a href="https://github.com/therajpoots/brain-cancer-detection"><img src="assets/cards/glioma-mri.webp" width="49%" alt="Glioma MRI: Medical imaging · explainable AI. An Attention U-Net outlines lower-grade gliomas, a self-attention CNN classifies them, and Grad-CAM shows where it looked."></a>
+  <a href="https://github.com/therajpoots/Fiduwave"><img src="assets/cards/fiduwave.webp" width="49%" alt="Fiduwave: Biosignal analysis · Rust. Build repeatable EEG, EMG and ECG pipelines offline. Change the filter settings to see how much the results shift."></a>
 </p>
 <p>
   <a href="https://github.com/therajpoots/MAMOGRAPHY-CANCER-DETECTION"><img src="assets/cards/breast-xai.webp" width="49%" alt="Breast cancer XAI: Ultrasound · mammography · XAI. Lesion segmentation and a classifier with attention maps, statistical validation and reports grounded in BI-RADS and NCCN."></a>
